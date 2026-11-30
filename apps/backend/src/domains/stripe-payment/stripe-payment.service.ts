@@ -21,8 +21,8 @@ export class StripePaymentService {
 
   stripe: Stripe;
   currency = "USD";
-  successUrl = "http://localhost:4200/stripe-success";
-  cancelUrl = "http://localhost:4200/stripe-cancel"
+  successUrl = `${process.env.FRONTEND_URL}/stripe-success`;
+  cancelUrl = `${process.env.FRONTEND_URL}/stripe-cancel`
 
   /**
    * Create Stripe checkout session by returning an url where user will fill payment information.

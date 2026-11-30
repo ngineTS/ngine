@@ -94,7 +94,7 @@
 
 .loading-spinner {
   position: fixed;
-  left: 46%;
-  top: 40%;
+  left: calc(50vw - 45px);
+  top: calc(50vh - 45px);
   z-index: 999999;
 }
