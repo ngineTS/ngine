@@ -27,7 +27,7 @@ export class PasswordRecoveryService {
       }
       await this.passwordRecoveryRepository.save(passwordRecoveryObject);
       
-      const recoveryLink = `Recover your password here: http://localhost:4200/password-recovery/${token}`;
+      const recoveryLink = `Recover your password here: ${process.env.FRONTEND_URL}/password-recovery/${token}`;
 
       try{
         return await this.mailService.sendMail({
