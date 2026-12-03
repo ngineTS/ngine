@@ -1,0 +1,27 @@
+<div class="graph-container p-md-4">
+
+
+    @if (_items.length === 0) {
+        <div class="d-flex flex-column align-items-center">
+            <p>No dashboard has been published yet, click below button to create one.</p>
+            <button class="mt-3" mat-raised-button color="primary" (click)="_addItem()">
+                <i class="bi bi-plus-lg me-2"></i>
+                Add Dashboard
+            </button>
+        </div>
+    }
+
+    <!--@if (connectionChartData.length > 0) {
+        <div class="graph-container p-md-4">
+            <h5 class="mb-3">Daily Visits</h5>
+            <ngx-charts-line-chart
+                [view]="connectionChartDimensions"
+                [scheme]="colorScheme"
+                [xAxis]="true"
+                [yAxis]="true"
+                [results]="connectionChartData">
+            </ngx-charts-line-chart>
+        </div>
+    }
+    -->
+</div>

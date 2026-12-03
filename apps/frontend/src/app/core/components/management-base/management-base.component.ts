@@ -55,14 +55,12 @@ export class ManagementBaseComponent<
         .set('orderBy', this._sortConfiguration.orderBy as string)
         .set('order', this._sortConfiguration.order);
 
-      this._http.get<Array<T>>(`${this._baseUrl}custom-table/${this._tableName}/${this._navigation.groupId}`, { params })
+      return this._http.get<Array<T>>(`${this._baseUrl}custom-table/${this._tableName}/${this._navigation.groupId}`, { params })
       .pipe(retry(this._retryCount), take(this._takeCount))
-      .subscribe(resp => this._items = resp);
     }
     else {
-      this._http.get<Array<T>>(`${this._baseUrl}custom-table/${this._tableName}/${this._navigation.groupId}`)
+      return this._http.get<Array<T>>(`${this._baseUrl}custom-table/${this._tableName}/${this._navigation.groupId}`)
       .pipe(retry(this._retryCount), take(this._takeCount))
-      .subscribe(resp => this._items = resp);
     }
   }
 

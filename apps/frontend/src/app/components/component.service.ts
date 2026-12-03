@@ -26,6 +26,7 @@ export class ComponentService {
     "authentication-management": () => import('./authentication-management/authentication-management.component'),
     "banner-management": () => import('./banner-management/banner-management.component'),
     'ngine-guide': () => import('./ngine-guide/ngine-guide.component'),
+    'dashboard-feature': () => import('./dashboard-feature/dashboard-feature.component'),
 };
 
   /**
