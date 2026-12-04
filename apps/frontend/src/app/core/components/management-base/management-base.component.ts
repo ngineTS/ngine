@@ -125,12 +125,10 @@ export class ManagementBaseComponent<
         { data: dialogData }
       );
 
-      matDialogRef.afterClosed().subscribe(resp => {
-        if (resp === 'edited' || resp === 'deleted') {
-          this._loadItems();
-        }
-      });
+      return matDialogRef;
     }
+
+    return undefined;
   }
 
 }

@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, SimpleChanges, ViewChild } from '@angular/core';
 import { ManagementBaseComponent } from '../../core/components/management-base/management-base.component';
 import { Color, NgxChartsModule, ScaleType } from '@swimlane/ngx-charts';
-import { UserEventService } from '../../core/services/user-event.service';
 import { Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { EMPTY, switchMap, tap } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-feature',
@@ -20,18 +20,18 @@ export class DashboardFeatureComponent extends ManagementBaseComponent<{
   id: string
 }> {
 
-  constructor(
-    private _userEventService: UserEventService
-  ) { super(); }
+  constructor() { super(); }
 
-  connectionChartDimensions: [number, number] = [0, 0];
+  @ViewChild('container') container!: ElementRef<HTMLDivElement>;
+
+  chartDimensions: [number, number] = [0, 0];
   colorScheme: Color = { 
     name: '',
     selectable: true,
     group: ScaleType.Linear,
     domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA'] 
   };
-  connectionChartData: Array<{
+  chartData: Array<{
     name: string; 
     series: Array<{
       name: string;
@@ -41,27 +41,7 @@ export class DashboardFeatureComponent extends ManagementBaseComponent<{
 
   ngOnInit() {
     this._tableName = 'dashboard_config';
-    this._loadItems().subscribe(resp => {
-      this._items = resp;
-      console.log(this._items);
-      if (this._items.length > 0) {
-        const dashboardConfig = this._items[0];
-        if (dashboardConfig.datasetName === 'mock-transactions') {
-          this._http.get<{ transactions: Array<Record<string, string | number>> }>(
-            'assets/mock-transactions.json'
-          ).subscribe(({ transactions }) => {
-            this.connectionChartData = [{
-              name: dashboardConfig.datasetName,
-              series: transactions.map(transaction => ({
-                name: String(transaction[dashboardConfig.xAbsis]),
-                value: Number(transaction[dashboardConfig.yAbsis])
-              }))
-            }];
-            console.log(this.connectionChartData);
-          });
-        }
-      }
-    });
+
     this._formInputsConfiguration = {
       datasetName: {
         type: 'dropdown',
@@ -104,6 +84,54 @@ export class DashboardFeatureComponent extends ManagementBaseComponent<{
         order: 3
       }
     }
+
+    this.fetchConfigAndSetupDashboard();
+  }
+
+  ngAfterViewInit() {
+    this.chartDimensions = [this.container.nativeElement.offsetWidth * 0.95 || 0, 0]
+  }
+
+  ngOnChanges(simpleChanges: SimpleChanges) {
+    if (simpleChanges["_sizeChanged"]) {
+      this.chartDimensions = [this.container.nativeElement.offsetWidth * 0.95 || 0, 0]
+    }
+
+    if (simpleChanges["_isEditing"] && this._isEditing && this._items.length > 0) {
+      this._editItem(this._items[0])?.afterClosed().subscribe(resp => {
+        this._stopEditing.emit(true);
+        if (resp === 'edited' || resp === 'deleted') {
+          this.fetchConfigAndSetupDashboard();
+        }
+      });
+    }
+  }
+
+  fetchConfigAndSetupDashboard() {
+    this._loadItems().pipe(
+      switchMap(resp => {
+        this._items = resp;
+        if (this._items.length > 0) {
+          const dashboardConfig = this._items[0];
+          if (dashboardConfig.datasetName === 'mock-transactions') {
+            return this._http.get<{ transactions: Array<Record<string, string | number>> }>(
+              'assets/mock-transactions.json'
+            ).pipe(
+              tap(({ transactions }) => {
+                this.chartData = [{
+                  name: dashboardConfig.datasetName,
+                  series: transactions.map(transaction => ({
+                    name: String(transaction[dashboardConfig.xAbsis]),
+                    value: Number(transaction[dashboardConfig.yAbsis])
+                  }))
+                }];
+              })
+            );
+          }
+        }
+        return EMPTY;
+      })
+    ).subscribe();
   }
 
 }
