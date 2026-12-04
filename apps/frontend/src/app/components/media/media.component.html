@@ -2,7 +2,7 @@
     <mat-spinner class="loading-spinner" [diameter]="75"></mat-spinner>
 }
 
-@if (_isEditing) {
+@if (_isEditing || !media) {
     <div class="row m-4 gap-2">
         <button matButton="outlined" type="button" class="file-button col" (click)="fileDropRef.click()">
             <span>Upload File</span>
