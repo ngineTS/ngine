@@ -151,7 +151,7 @@ export class NavigationService {
                                 }
                             ]
                         }
-                        parentRoute?.children ? parentRoute.children.push(newRoute) : parentRoute!.children = [newRoute];
+                        parentRoute?.children ? parentRoute.children.unshift(newRoute) : parentRoute!.children = [newRoute];
                     }
                 }
             }
