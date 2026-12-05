@@ -186,6 +186,9 @@ export class NavigationManagementComponent implements OnInit {
             next: () => {
               this._snackbarService.showSuccessSnackBar('Element edited successfully.');
               this.refreshRoutingAndRedirect(this.navigationForm.get('parentGroupId')?.value)
+            },
+            error: () => {
+              this.isSaving = false;
             }
           });
       }
@@ -199,6 +202,9 @@ export class NavigationManagementComponent implements OnInit {
               //If parent has not changed, no need to refresh routing. Instead pass form value.
               this._snackbarService.showSuccessSnackBar('Element edited successfully.');
               this._dialogRef.close(this.navigationForm.value);
+            },
+            error: () => {
+              this.isSaving = false;
             }
           });
       }
@@ -221,6 +227,9 @@ export class NavigationManagementComponent implements OnInit {
               : this.data.parent.children = [navigation];
             //close dialog providing navigation saved
             this._dialogRef.close(navigation);
+          },
+          error: () => {
+            this.isSaving = false;
           }
         });
     }
