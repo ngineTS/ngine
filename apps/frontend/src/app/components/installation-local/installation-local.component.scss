@@ -59,6 +59,33 @@
   min-width: 0;
 }
 
+.local-guide__start-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.local-guide__start-option {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(120, 130, 160, 0.18);
+  border-radius: 0.65rem;
+  background: rgba(120, 130, 160, 0.035);
+}
+
+.local-guide__start-option h6 {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.local-guide__start-option p {
+  margin-bottom: 0.65rem;
+}
+
+.local-guide__start-option pre {
+  margin-bottom: 0;
+}
+
 .local-guide__step-content h6 {
   margin: 0 0 0.5rem;
   font-weight: 700;
@@ -88,6 +115,10 @@
 }
 
 @media (max-width: 480px) {
+  .local-guide__start-options {
+    grid-template-columns: 1fr;
+  }
+
   .local-guide__step {
     grid-template-columns: 1.75rem minmax(0, 1fr);
     gap: 0.75rem;

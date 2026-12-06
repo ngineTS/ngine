@@ -6,14 +6,12 @@
         <div class="frame-description">
             <span>A full-stack framework in <span class="font-bold">Angular</span> and <span class="font-bold">NestJS</span> to build enterprise-grade applications.</span>
         </div>
-        <div class="row mt-5 mx-1 gap-4 justify-content-center justify-content-md-start">
-            <button class="col-md-5 git-button" (click)="navigateToGithub()">
-                <i class="bi bi-github"></i>
-                <span class="ps-3">Source Code</span>
-            </button>
-            <button class="col-md-5 git-button" (click)="navigateToDocumentation()">
-                <span class="pe-3">Get Started</span>
-                <i class="bi bi-arrow-right"></i>
-            </button>
-        </div>
+            <div class="px-3 git-button">
+                <button class="command-button pe-4">
+                    npx create-ngine-app&#64;latest
+                </button>
+                <button class="copy-button" (click)="copyCommand()" aria-label="Copy npx create-ngine-app">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                </button>
+            </div>
 </div>
