@@ -39,6 +39,7 @@ export class ComponentService {
     'installation-overview': () => import('./installation-overview/installation-overview.component'),
     'installation-docker-compose': () => import('./installation-docker-compose/installation-docker-compose.component'),
     'installation-local': () => import('./installation-local/installation-local.component'),
+    'youtube-video': () => import('./youtube-video/youtube-video.component'),
 };
 
   /**
