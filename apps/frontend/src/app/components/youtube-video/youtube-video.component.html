@@ -13,7 +13,7 @@
                     allowfullscreen>
                 </iframe>
             <div class="video-card-footer">
-                <h3>{{ item.title }}</h3>
+                <h3 style="color: #2B2B2B">{{ item.title }}</h3>
                 @if (_canEdit) {
                     <button class="btn-edit" type="button" (click)="_editItem(item)" [attr.aria-label]="'Edit ' + item.title">
                         <i class="bi bi-pencil" aria-hidden="true"></i>

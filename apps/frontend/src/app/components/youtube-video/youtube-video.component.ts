@@ -41,12 +41,19 @@ export class YoutubeVideoComponent extends ManagementBaseComponent<{
     }
 
     this._loadItems();
-
+    
     setTimeout(() => {
+      if (this._items.length === 0) {
+        setTimeout(() => {
+          this._items.forEach(item => {
+            item.sanitizedUrl = this._sanitizer.bypassSecurityTrustResourceUrl(item.url);
+          });
+        }, 750);
+      } 
       this._items.forEach(item => {
         item.sanitizedUrl = this._sanitizer.bypassSecurityTrustResourceUrl(item.url);
       });
-    }, 1500);
+    }, 750);
   }
 
 
