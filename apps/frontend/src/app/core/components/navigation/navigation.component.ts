@@ -306,7 +306,9 @@ export class NavigationComponent extends NavigationBaseComponent implements OnIn
       'dialog-button',
       'redirect-button',
       'media',
-      'simple-shape'
+      'simple-shape',
+      'welcome-part-1',
+      'welcome-part-2',
     ];
 
     if (navigationTypeWithoutScrollBar.includes(this._navigation.navigationType.name)) {
